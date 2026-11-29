@@ -86,7 +86,7 @@ flowchart TB
 
 ## Live on testnet
 
-> **Track record.** The first deployment (26–28 Nov, test tokens) settled **158 epochs with no human transaction**: **17 takeovers**, 16 performance fees and 20 vault migrations, all on-chain. Since 28 Nov the same hook code runs on **real testnet USDC and WETH**, settled by Oorka Pulse.
+> **Track record.** The first deployment (26–28 Nov, test tokens) settled **158 epochs with no human transaction**: **17 takeovers**, 16 performance fees and 20 vault migrations, all on-chain. Since 28 Nov the same hook code runs on **real testnet USDC and WETH**: in its first day it settled 32 epochs on its own, with 3 takeovers and 7 performance fees, including a takeover by a fresh wallet that entered through the public app.
 
 <table>
 <tr>
@@ -191,8 +191,8 @@ sequenceDiagram
 - **`OorkaKeeper`** only accepts the Reactive callback proxy **and** only when the network-injected sender is our own `OorkaReactive`. Ended epoch → settle; otherwise `Idle`. A failed settle emits `SettleFailed` and retries next tick.
 - The keeper has **no special rights** on the hook. It only adds liveness. A takeover settle uses under 1.5M gas, half the 3M callback budget (checked in the tests).
 
-<a href="https://lasna.reactscan.net/address/0xdf4a40dd91683a72cea16175b40bbba2d9b48a3e"><img src="docs/readme/reactscan.jpg" alt="OorkaReactive on Reactscan: 13 reactive executions, 13 callbacks, zero debt" width="100%"></a>
-<p align="center"><sub>The CRON fallback on Reactscan Lasna (screenshot from the first deployment): every tick executed and called back to the keeper, zero debt.</sub></p>
+<a href="https://lasna.reactscan.net/address/0x0ee3b94d3eaa4b99c8c9840f3ab6139bbd9633aa"><img src="docs/readme/reactscan.jpg" alt="Oorka Pulse on Reactscan Lasna: 144 reactive executions, 28 callbacks, zero debt" width="100%"></a>
+<p align="center"><sub>Oorka Pulse on Reactscan Lasna for the USDC/WETH pool: every swap it reacted to, the callbacks that settled epochs, zero debt.</sub></p>
 
 <details>
 <summary><b>Deploy the keeper yourself</b></summary>
