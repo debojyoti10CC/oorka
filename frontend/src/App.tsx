@@ -408,11 +408,20 @@ export default function App({ view = "arena" }: { view?: View }) {
   if (!dep || !snap) {
     return (
       <main className="boot">
-        <h1 className="wordmark">Oorka</h1>
-        <p>{loadError ?? (IS_WALLET ? `Connecting to ${chain.name}…` : "Connecting to the local chain…")}</p>
-        {loadError && !IS_WALLET && (
-          <p className="muted">Start everything with <code>./demo.sh</code> from the repo root, then reload.</p>
-        )}
+        <section className={`boot-card${loadError ? " is-error" : ""}`} aria-live="polite">
+          <span className="boot-ring" aria-hidden="true" />
+          <h1 className="boot-title">{loadError ? "Couldn't load Oorka" : "Loading Oorka"}</h1>
+          <p className="boot-status">
+            {loadError ?? (IS_WALLET ? `Connecting to ${chain.name}…` : "Connecting to the local chain…")}
+          </p>
+          {!loadError && <div className="boot-bar" aria-hidden="true"><span /></div>}
+          {loadError && !IS_WALLET && (
+            <p className="boot-hint">Start everything with <code>./demo.sh</code> from the repo root, then reload.</p>
+          )}
+          {loadError && IS_WALLET && (
+            <button className="boot-retry" onClick={() => window.location.reload()}>Try again</button>
+          )}
+        </section>
       </main>
     );
   }

@@ -237,8 +237,52 @@ tr.is-seat td { background: var(--color-accent-soft); }
 .blk { color: var(--color-text-secondary); font-size: 0.74rem; padding-top: 2px; font-family: var(--font-family-mono); }
 
 .foot { margin-top: 32px; }
-.boot { max-width: 560px; margin: 18vh auto; padding: 24px; }
-.boot .wordmark { margin-bottom: 16px; }
+.boot { max-width: 420px; margin: 14vh auto; padding: 0 16px; }
+.boot-card {
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border-default);
+  border-radius: 24px;
+  padding: 36px 28px 30px;
+  box-shadow: var(--shadow-raised);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.boot-ring {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 3px solid var(--color-accent-soft);
+  border-top-color: var(--color-accent);
+  animation: spin 0.9s linear infinite;
+  margin-bottom: 8px;
+}
+.boot-title { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--color-text-primary); }
+.boot-status { margin: 0; font-size: 14px; color: var(--color-text-secondary); line-height: 1.5; }
+.boot-bar {
+  width: 100%; height: 4px; border-radius: 999px;
+  background: var(--color-surface-subtle);
+  overflow: hidden; margin-top: 10px;
+}
+.boot-bar span {
+  display: block; width: 40%; height: 100%; border-radius: 999px;
+  background: var(--color-accent);
+  animation: boot-slide 1.4s ease-in-out infinite;
+}
+@keyframes boot-slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+.boot-hint { margin: 6px 0 0; font-size: 13px; color: var(--color-text-tertiary); }
+.boot-hint code { font-family: var(--font-family-mono, monospace); font-size: 12px; }
+.boot-card.is-error .boot-ring { display: none; }
+.boot-card.is-error { border-color: rgba(220, 38, 38, 0.25); }
+.boot-retry {
+  margin-top: 12px; min-height: 44px; padding: 0 22px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--color-accent); color: var(--color-text-inverse);
+  font: inherit; font-weight: 600; font-size: 14px;
+}
+.boot-retry:hover { background: var(--color-accent-hover); }
+@media (prefers-reduced-motion: reduce) {
+  .boot-ring, .boot-bar span { animation-duration: 3s; }
+}
 
 .bench { margin: 4px 0 12px; overflow-x: auto; }
 .bench table { margin-top: 0; }
