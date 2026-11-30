@@ -19,7 +19,7 @@
   "faucets": {
     "USDC": "https://faucet.circle.com"
   },
-  "tradeBase": 0.00013,
+  "tradeBase": 0.0005,
   "fee": 3000,
   "tickSpacing": 60,
   "deployer": "0x0B2B7dd143294691fc41a8b3133ac7c0524918dA",

@@ -266,7 +266,7 @@ export default function App({ view = "arena" }: { view?: View }) {
       const rounds = IS_WALLET ? 2 : 8;
       const pushes = IS_WALLET ? 3 : 10;
       const needBase = baseAmt(size * 2);
-      const needQuote = quoteAmt(size * 2 * snap.price);
+      const needQuote = quoteAmt(size * 2 * snap.price * pushes);
       await ensureFunds(MARKET_SLOT, b === 0 ? needBase : needQuote, b === 0 ? needQuote : needBase, dep.swapRouter);
       const sellBase = b === 0; // zeroForOne sells token0
       if (mode === "range") {
@@ -285,7 +285,7 @@ export default function App({ view = "arena" }: { view?: View }) {
       } else {
         // trend: one-way flow, the price walks out of tight ranges
         for (let i = 0; i < pushes; i++) {
-          const x = size * (0.2 + Math.random() * 0.2);
+          const x = size * (1 + Math.random()); // big enough to move the price visibly
           if (mode === "down") await swapOnce(sellBase, -baseAmt(x)); // sell base
           else await swapOnce(!sellBase, -quoteAmt(x * snap.price)); // spend quote on base
           if (i % 3 === 2) await refresh();
