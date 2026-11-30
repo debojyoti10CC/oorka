@@ -797,3 +797,6 @@ html, body { overflow-x: clip; }
 .swap-cta { background: var(--color-accent); color: var(--color-text-inverse); border-color: transparent; }
 .swap-cta:not(:disabled):hover { background: var(--color-accent-hover); }
 .swap-cta:disabled { background: var(--color-accent); color: var(--color-text-inverse); }
+
+/* swap facts: keep short labels on one line on phones */
+.swap-facts dt { white-space: nowrap; }

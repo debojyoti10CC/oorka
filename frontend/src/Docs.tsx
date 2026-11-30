@@ -181,6 +181,11 @@ fee    = excess * perfFeeBps / 10_000          // minted as oLP, no tokens leave
 
         <h2 id="keeper">Keeper-free settlement</h2>
         <p>
+          Two reactive contracts on Reactive Network settle epochs with no off-chain bot. <code>OorkaPulse</code> listens to
+          the pool's own <code>Swap</code> events and the hook's events: the first swap after an epoch ends triggers a
+          callback, so the seat changes hands seconds later. A CRON-driven contract is the fallback for quiet periods.
+        </p>
+        <p>
           <code>OorkaReactive</code> runs on Reactive Network (Lasna) and subscribes to a built-in CRON event. Every N
           ticks it asks Reactive's system contract for a callback to <code>OorkaKeeper</code> on the hook's chain. The
           keeper accepts only the Reactive callback proxy, and only when the injected sender is our own reactive
@@ -203,7 +208,8 @@ fee    = excess * perfFeeBps / 10_000          // minted as oLP, no tokens leave
         </p>
         <pre>
           <code>{`contracts/src/OorkaHook.sol              hook + vault (ERC-20 shares) + curator registry
-contracts/src/reactive/OorkaReactive.sol CRON subscriber on Reactive Network
+contracts/src/reactive/OorkaPulse.sol    event-driven: reacts to the pool's swaps, settles within seconds
+contracts/src/reactive/OorkaReactive.sol CRON subscriber on Reactive Network (fallback)
 contracts/src/reactive/OorkaKeeper.sol   callback contract that settles epochs
 contracts/test/                          61 Foundry tests + 5 invariants`}</code>
         </pre>
@@ -228,11 +234,12 @@ cd contracts && forge test`}</code>
             per-epoch fee credit.
           </li>
           <li>
-            <strong>Contract size.</strong> The hook is 23,964 bytes, close to the 24,576-byte limit. New features belong in
+            <strong>Contract size.</strong> The hook is 24,358 bytes, close to the 24,576-byte limit. New features belong in
             separate contracts.
           </li>
           <li>
-            <strong>Test tokens.</strong> The testnet pool uses mintable mock tokens.
+            <strong>Thin testnet liquidity.</strong> The live pool trades Circle's testnet USDC and the canonical WETH,
+            seeded from faucets, so a small trade moves the price more than it would on mainnet.
           </li>
         </ul>
       </article>
